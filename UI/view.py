@@ -7,7 +7,7 @@ class View:
         self._page = page
         self._page.title = "Programmazione Avanzata - Simulazione Esame 01 - Flight Delays"
         self._page.horizontal_alignment = "CENTER"
-        self._page.theme_mode = ft.ThemeMode.LIGHT
+        self._page.theme_mode = ft.ThemeMode.DARK
         self._controller = None
 
         # Alert
@@ -35,8 +35,8 @@ class View:
         # Row 1: Costruzione grafo
         self.txtMinAirlines = ft.TextField(label="Min Compagnie (X)", width=220)
         self.txtMinFlights = ft.TextField(label="Min Voli per Tratta (V)", width=220)
-        self.btnCreateGraph = ft.ElevatedButton(
-            text="Crea Grafo",
+        self.btnCreateGraph = ft.Button(
+            content="Crea Grafo",
             on_click=self._controller.handle_create_graph
         )
         row1 = ft.Row(
@@ -48,8 +48,8 @@ class View:
         # Row 2: Analisi connessioni e cammino minimo
         self.ddStartAirport = ft.Dropdown(label="Aeroporto Partenza", width=260, disabled=True)
         self.ddEndAirport = ft.Dropdown(label="Aeroporto Arrivo", width=260, disabled=True)
-        self.btnAnalyze = ft.ElevatedButton(
-            text="Analizza Connessioni",
+        self.btnAnalyze = ft.Button(
+            content="Analizza Connessioni",
             width=190,
             disabled=True,
             on_click=self._controller.handle_analyze_connections
@@ -63,8 +63,8 @@ class View:
         # Row 3: Parte 2 - Ricerca ricorsiva itinerario ottimo
         self.txtMaxLegs = ft.TextField(label="Max Tratte (M: 2-6)", width=220, disabled=True)
         self.txtMaxDistance = ft.TextField(label="Distanza Max (D_max mi)", width=220, disabled=True)
-        self.btnSearchItinerary = ft.ElevatedButton(
-            text="Cerca Itinerario Ottimo",
+        self.btnSearchItinerary = ft.Button(
+            content="Cerca Itinerario Ottimo",
             width=210,
             disabled=True,
             on_click=self._controller.handle_search_itinerary
