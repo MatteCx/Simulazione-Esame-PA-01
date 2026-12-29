@@ -63,17 +63,17 @@ class Model:
         start_airport = self._airport_index[int(start_airport)]
         self.num_legs = num_legs
         self.max_time = max_time
-        self.recursion(start_airport, [], 0, 0, 0) #
+        self.recursion(start_airport, [start_airport], 0, 0) #
         print(self.optimal_tour)
         print(self.best_n_flights)
 
-    def recursion(self, point, ps, nl, t, nf): #punto, partial solution, num_legs, time, number of flights
-        if nl == self.num_legs:
+    def recursion(self, point, ps, t, nf): #punto, partial solution, num_legs, time, number of flights
+        if len(ps) == self.num_legs + 1:
             if t <= self.max_time:
                 if nf > self.best_n_flights:
                     self.best_n_flights = nf
                     self.optimal_tour = ps
             return
         for el in self._graph.neighbors(point):
-            if el.state not in set(el.state for el in ps):
-                self.recursion(el, ps + [point], nl + 1, t + self._graph[point][el]['weight'], nf + self._graph[point][el]['n_voli'])
+            if el.state != point.state and (el not in ps):
+                self.recursion(el, ps + [el], t + self._graph[point][el]['weight'], nf + self._graph[point][el]['n_voli'])
