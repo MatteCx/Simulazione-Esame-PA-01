@@ -41,7 +41,7 @@ class Controller:
         top_5 = self._model.get_top_hubs()
         self._view.txt_result.controls.append(ft.Text(f"Top 5 hub (out_degree):"))
         for i in range(len(top_5)):
-            self._view.txt_result.controls.append(ft.Text(f"    {i+1}. {top_5[i]} | Rotte in uscita: "))
+            self._view.txt_result.controls.append(ft.Text(f"    {i+1}. {top_5[i][0]} | Rotte in uscita: {top_5[i][1]}"))
         #Attivazione comandi successivi
         self._view.ddStartAirport.disabled = False
         self._view.btnReachable.disabled = False

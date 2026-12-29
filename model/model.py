@@ -64,6 +64,7 @@ class Model:
         start_airport = self._airport_index[int(start_airport)]
         self.optimal_tour = []
         self.best_n_flights = 0
+        self.time_on_flight = float(0)
         self.num_legs = num_legs
         self.max_time = max_time
         self.recursion(start_airport, [start_airport], 0.0, 0) #
