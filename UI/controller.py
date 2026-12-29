@@ -41,7 +41,7 @@ class Controller:
         top_5 = self._model.get_top_hubs()
         self._view.txt_result.controls.append(ft.Text(f"Top 5 hub (out_degree):"))
         for i in range(len(top_5)):
-            self._view.txt_result.controls.append(ft.Text(f"{i+1}. {top_5[i]}"))
+            self._view.txt_result.controls.append(ft.Text(f"    {i+1}. {top_5[i]} | Rotte in uscita: "))
         #Attivazione comandi successivi
         self._view.ddStartAirport.disabled = False
         self._view.btnReachable.disabled = False
@@ -65,7 +65,7 @@ class Controller:
         N, n, airports = self._model.get_reachable_analysis(Starting_airport)
         self._view.txt_result.controls.append(ft.Text(f"Aeroporti raggiungibili -> {N}, di cui {n} direttamente"))
         for i in range(len(airports)):
-            self._view.txt_result.controls.append(ft.Text(f"{i+1}. {airports[i][0]} -- {round(airports[i][1], 2)} | voli:{airports[i][2]}"))
+            self._view.txt_result.controls.append(ft.Text(f"    {i+1}. {airports[i][0]} -- {round(airports[i][1], 2)} | voli:{airports[i][2]}"))
 
     def handle_search_tour(self, e):
         # TODO
@@ -90,6 +90,13 @@ class Controller:
             self._view.show_alert("Enter a float number grater than 0")
             return
         self._model.find_optimal_tour(Starting_airport, n_tratte, max_time)
-
-
-        pass
+        optimal_path = self._model.optimal_tour
+        time = self._model.time_on_flight
+        n_flights = self._model.best_n_flights
+        self._view.txt_result.controls.clear()
+        self._view.txt_result.controls.append(ft.Text(f"K = {n_tratte}, T_max = {max_time} → Totale voli: {n_flights} | Durata: {time}"))
+        for i in range(1, len(optimal_path)):
+            origin = optimal_path[i-1]
+            departure = optimal_path[i]
+            min, num_voli = self._model.get_edge_data(origin, departure)
+            self._view.txt_result.controls.append(ft.Text(f"    {i}. {origin.iata_code} ({origin.state}) -> {departure.iata_code} ({departure.state}) ({min} min, {num_voli} voli)"))
