@@ -76,9 +76,11 @@ class Model:
             if t <= self.max_time:
                 if nf > self.best_n_flights:
                     self.best_n_flights = nf
-                    self.optimal_tour = ps
+                    self.optimal_tour = ps.copy()
                     self.time_on_flight = t
             return
         for el in self._graph.neighbors(point):
             if el.state != point.state and (el not in ps):
-                self.recursion(el, ps + [el], t + self._graph[point][el]['weight'], nf + self._graph[point][el]['n_voli'])
+                ps.append(el)
+                self.recursion(el, ps, t + self._graph[point][el]['weight'], nf + self._graph[point][el]['n_voli'])
+                ps.pop()
