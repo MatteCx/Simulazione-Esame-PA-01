@@ -12,4 +12,4 @@ class Airport:
     def __str__(self):
         return f"{self.iata_code} - {self.airport} ({self.state})"
 
-    # TODO: Verificare i metodi necessari per usare Airport come nodo di un grafo NetworkX
+    # TODO: Aggiungere i metodi necessari per usare Airport come nodo di un grafo NetworkX
