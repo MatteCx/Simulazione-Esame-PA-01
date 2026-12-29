@@ -60,6 +60,7 @@ class Controller:
             self._view.show_alert("Select a starting airport")
             return
         Starting_airport = self._view.ddStartAirport.value
+
         self._view.txt_result.controls.clear()
         N, n, airports = self._model.get_reachable_analysis(Starting_airport)
         self._view.txt_result.controls.append(ft.Text(f"Aeroporti raggiungibili -> {N}, di cui {n} direttamente"))
@@ -69,4 +70,23 @@ class Controller:
 
     def handle_search_tour(self, e):
         # TODO
+        try:
+            n_tratte = int(self._view.txtNumLegs.value)
+            if n_tratte < 2 or n_tratte > 5:
+                self._view.show_alert("Enter a integer number of legs between 2 and 5")
+                return
+        except ValueError:
+            self._view.show_alert("Enter a integer number of legs between 2 and 5")
+            return
+        try:
+            max_time = float(self._view.txtMaxTime.value)
+            if max_time <= 0:
+                self._view.show_alert("Enter a valid maximum time (in minutes)")
+                return
+        except ValueError:
+            self._view.show_alert("Enter a float number grater than 0")
+            return
+        self._model.find_optimal_tour(n_tratte, max_time)
+
+
         pass

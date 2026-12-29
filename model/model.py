@@ -11,6 +11,10 @@ class Model:
         self._airport_index = {}
         self.get_all_airlines()
         self.get_all_airports()
+        self.optimal_tour = []
+        self.best_n_flights = 0
+        self.num_legs = 0
+        self.max_time = float(0)
 
     def get_all_airlines(self):
         self._airlines = DAO.get_all_airlines()
@@ -39,20 +43,34 @@ class Model:
 
     def get_top_hubs(self, n: int = 5):
         # TODO
-        result = sorted([el for el in self._graph.nodes()], key=lambda node: self._graph.out_degree[node], reverse=True)[:5]
+        result = sorted([el for el in self._graph.nodes()],
+                        key=lambda node: (-self._graph.out_degree[node], str(node.iata_code)))[:5]
         return result
 
     def get_reachable_analysis(self, start_airport):
         # TODO
         start_airport = self._airport_index[int(start_airport)]
         neighbors = sorted([(el, self._graph[start_airport][el]['weight'], self._graph[start_airport][el]['n_voli']) for el in self._graph.neighbors(start_airport)],
-                           key=lambda node: self._graph[start_airport][node[0]]['weight'])
+                           key=lambda node: (self._graph[start_airport][node[0]]['weight'], str(node[0].iata_code)))
         res = []
         for el in self._graph.nodes():
-            if el != start_airport and nx.tournament.is_reachable(self._graph,start_airport, el):
+            if el != start_airport and nx.tournament.is_reachable(self._graph, start_airport, el):
                 res.append(el)
         return len(res), len(neighbors), neighbors
 
     def find_optimal_tour(self, start_airport, num_legs: int, max_time: float):
         # TODO
-        pass
+        self.num_legs = num_legs
+        self.max_time = max_time
+        self.recursion(start_airport, [], 0, 0, 0) #
+
+    def recursion(self, point, ps, nl, t, nf): #punto, partial solution, num_legs, time, number of flights
+        if nl == self.num_legs:
+            if t <= self.max_time:
+                if nf > self.best_n_flights:
+                    self.best_n_flights = nf
+                    self.optimal_tour = ps
+            return
+        for el in self._graph.neighbors(point):
+            if el.state not in set(el.state for el in ps):
+                self.recursion(el, ps + [point], nl + 1, t + self._graph[point][el]['weight'], nf + self._graph[point][el]['n_voli'])
