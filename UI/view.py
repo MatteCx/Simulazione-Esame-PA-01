@@ -5,7 +5,7 @@ from UI.alert import AlertManager
 class View:
     def __init__(self, page: ft.Page):
         self._page = page
-        self._page.title = "Programmazione Avanzata - Simulazione Esame 01 - Flight Delays"
+        self._page.title = "Programmazione Avanzata - Simulazione Esame 01-bis - Flight Delays"
         self._page.horizontal_alignment = "CENTER"
         self._page.theme_mode = ft.ThemeMode.DARK
         self._controller = None
@@ -14,63 +14,63 @@ class View:
         self.alert = AlertManager(page)
 
         # Controlli UI
-        self.txtMinAirlines = None
-        self.txtMinFlights = None
+        self.ddAirline = None
+        self.txtMinDistance = None
         self.btnCreateGraph = None
 
         self.ddStartAirport = None
-        self.ddEndAirport = None
-        self.btnAnalyze = None
+        self.btnReachable = None
 
-        self.txtMaxLegs = None
-        self.txtMaxDistance = None
-        self.btnSearchItinerary = None
+        self.txtNumLegs = None
+        self.txtMaxTime = None
+        self.btnSearchTour = None
 
         self.txt_result = None
 
     def load_interface(self):
-        self._title = ft.Text("Gestione Rete Aeroportuale e Rotte", color="blue", size=24)
+        self._title = ft.Text("Rete di Voli per Compagnia Aerea", color="blue", size=24)
         self._page.controls.append(self._title)
 
-        # Row 1: Costruzione grafo
-        self.txtMinAirlines = ft.TextField(label="Min Compagnie (X)", width=220)
-        self.txtMinFlights = ft.TextField(label="Min Voli per Tratta (V)", width=220)
+        # Row 1: Selezione compagnia e costruzione grafo
+        self.ddAirline = ft.Dropdown(label="Compagnia Aerea", width=300)
+        self._controller.populate_dd_airline()
+
+        self.txtMinDistance = ft.TextField(label="Distanza Minima (D_min mi)", width=220)
         self.btnCreateGraph = ft.Button(
             content="Crea Grafo",
             on_click=self._controller.handle_create_graph
         )
         row1 = ft.Row(
-            [self.txtMinAirlines, self.txtMinFlights, self.btnCreateGraph],
+            [self.ddAirline, self.txtMinDistance, self.btnCreateGraph],
             alignment=ft.MainAxisAlignment.CENTER
         )
         self._page.controls.append(row1)
 
-        # Row 2: Analisi connessioni e cammino minimo
-        self.ddStartAirport = ft.Dropdown(label="Aeroporto Partenza", width=260, disabled=True)
-        self.ddEndAirport = ft.Dropdown(label="Aeroporto Arrivo", width=260, disabled=True)
-        self.btnAnalyze = ft.Button(
-            content="Analizza Connessioni",
-            width=190,
+        # Row 2: Analisi raggiungibilità
+        self.ddStartAirport = ft.Dropdown(label="Aeroporto Partenza", width=300, disabled=True)
+        self.btnReachable = ft.Button(
+            content="Aeroporti Raggiungibili",
+            width=210,
             disabled=True,
-            on_click=self._controller.handle_analyze_connections
+            on_click=self._controller.handle_reachable
         )
         row2 = ft.Row(
-            [self.ddStartAirport, self.ddEndAirport, self.btnAnalyze],
+            [self.ddStartAirport, self.btnReachable],
             alignment=ft.MainAxisAlignment.CENTER
         )
         self._page.controls.append(row2)
 
-        # Row 3: Parte 2 - Ricerca ricorsiva itinerario ottimo
-        self.txtMaxLegs = ft.TextField(label="Max Tratte (M: 2-6)", width=220, disabled=True)
-        self.txtMaxDistance = ft.TextField(label="Distanza Max (D_max mi)", width=220, disabled=True)
-        self.btnSearchItinerary = ft.Button(
-            content="Cerca Itinerario Ottimo",
-            width=210,
+        # Row 3: Parte 2 - Ricerca ricorsiva tour ottimo
+        self.txtNumLegs = ft.TextField(label="Numero Tratte (K: 2-5)", width=220, disabled=True)
+        self.txtMaxTime = ft.TextField(label="Tempo Max Volo (T_max min)", width=240, disabled=True)
+        self.btnSearchTour = ft.Button(
+            content="Cerca Tour Ottimo",
+            width=200,
             disabled=True,
-            on_click=self._controller.handle_search_itinerary
+            on_click=self._controller.handle_search_tour
         )
         row3 = ft.Row(
-            [self.txtMaxLegs, self.txtMaxDistance, self.btnSearchItinerary],
+            [self.txtNumLegs, self.txtMaxTime, self.btnSearchTour],
             alignment=ft.MainAxisAlignment.CENTER
         )
         self._page.controls.append(row3)
