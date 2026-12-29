@@ -63,6 +63,8 @@ class Model:
         self.num_legs = num_legs
         self.max_time = max_time
         self.recursion(start_airport, [], 0, 0, 0) #
+        print(self.optimal_tour)
+        print(self.best_n_flights)
 
     def recursion(self, point, ps, nl, t, nf): #punto, partial solution, num_legs, time, number of flights
         if nl == self.num_legs:
