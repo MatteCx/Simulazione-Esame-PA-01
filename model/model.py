@@ -60,6 +60,7 @@ class Model:
 
     def find_optimal_tour(self, start_airport, num_legs: int, max_time: float):
         # TODO
+        start_airport = self._airport_index[int(start_airport)]
         self.num_legs = num_legs
         self.max_time = max_time
         self.recursion(start_airport, [], 0, 0, 0) #

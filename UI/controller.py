@@ -65,11 +65,14 @@ class Controller:
         N, n, airports = self._model.get_reachable_analysis(Starting_airport)
         self._view.txt_result.controls.append(ft.Text(f"Aeroporti raggiungibili -> {N}, di cui {n} direttamente"))
         for i in range(len(airports)):
-            print(airports[i])
             self._view.txt_result.controls.append(ft.Text(f"{i+1}. {airports[i][0]} -- {round(airports[i][1], 2)} | voli:{airports[i][2]}"))
 
     def handle_search_tour(self, e):
         # TODO
+        if self._view.ddStartAirport.value is None:
+            self._view.show_alert("Select a starting airport")
+            return
+        Starting_airport = self._view.ddStartAirport.value
         try:
             n_tratte = int(self._view.txtNumLegs.value)
             if n_tratte < 2 or n_tratte > 5:
@@ -86,7 +89,7 @@ class Controller:
         except ValueError:
             self._view.show_alert("Enter a float number grater than 0")
             return
-        self._model.find_optimal_tour(n_tratte, max_time)
+        self._model.find_optimal_tour(Starting_airport, n_tratte, max_time)
 
 
         pass
