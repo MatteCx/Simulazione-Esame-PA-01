@@ -10,15 +10,62 @@ class Controller:
 
     def populate_dd_airline(self):
         # TODO: Popolare self._view.ddAirline con le compagnie ordinate per nome
-        pass
+        self._view.ddAirline.options.clear()
+        airline_companies = self._model.get_airlines()
+        for airline_company in airline_companies:
+            self._view.ddAirline.options.append(ft.DropdownOption(key=airline_company.id,text=str(airline_company)))
 
     def handle_create_graph(self, e):
         # TODO
-        pass
+        #Controllo dei valori inseriti
+        if self._view.ddAirline.value is None:
+            self._view.show_alert("Select an airline company")
+            return
+        Airline_company = self._view.ddAirline.value
+        if self._view.txtMinDistance.value is None:
+            self._view.show_alert("Enter a valid minimum distance (has to be an integer grater than 0)")
+            return
+        try:
+            MinDistance = int(self._view.txtMinDistance.value)
+            if MinDistance < 0:
+                self._view.show_alert("Enter a valid minimum distance\n(has to be an integer grater then or equal to 0)")
+                return
+        except ValueError:
+            self._view.show_alert("Enter a valid minimum distance\n(has to be an integer grater then or equal to 0)")
+            return
+        #Creazione grafo
+        n_nodes, n_edges = self._model.build_graph(Airline_company, MinDistance)
+        self._view.txt_result.controls.clear()
+        self._view.txt_result.controls.append(ft.Text(f"Grafo creato, {n_nodes} nodi, {n_edges} archi."))
+        #Print aeroporti nella ListView
+        top_5 = self._model.get_top_hubs()
+        self._view.txt_result.controls.append(ft.Text(f"Top 5 hub (out_degree):"))
+        for i in range(len(top_5)):
+            self._view.txt_result.controls.append(ft.Text(f"{i+1}. {top_5[i]}"))
+        #Attivazione comandi successivi
+        self._view.ddStartAirport.disabled = False
+        self._view.btnReachable.disabled = False
+        self._view.txtNumLegs.disabled = False
+        self._view.txtMaxTime.disabled = False
+        self._view.btnSearchTour.disabled = False
+        #Popola Start Airport dd
+        self._view.ddStartAirport.options.clear()
+        for airport in self._model.valid_start_airports():
+            self._view.ddStartAirport.options.append(ft.DropdownOption(key=airport.id,text=str(airport)))
+
 
     def handle_reachable(self, e):
         # TODO
-        pass
+        if self._view.ddStartAirport.value is None:
+            self._view.show_alert("Select a starting airport")
+            return
+        Starting_airport = self._view.ddStartAirport.value
+        self._view.txt_result.controls.clear()
+        N, n, airports = self._model.get_reachable_analysis(Starting_airport)
+        self._view.txt_result.controls.append(ft.Text(f"Aeroporti raggiungibili -> {N}, di cui {n} direttamente"))
+        for i in range(len(airports)):
+            print(airports[i])
+            self._view.txt_result.controls.append(ft.Text(f"{i+1}. {airports[i][0]} -- {round(airports[i][1], 2)} | voli:{airports[i][2]}"))
 
     def handle_search_tour(self, e):
         # TODO

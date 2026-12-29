@@ -7,7 +7,7 @@ class View:
         self._page = page
         self._page.title = "Programmazione Avanzata - Simulazione Esame 01-bis - Flight Delays"
         self._page.horizontal_alignment = "CENTER"
-        self._page.theme_mode = ft.ThemeMode.DARK
+        self._page.theme_mode = ft.ThemeMode.LIGHT
         self._controller = None
 
         # Alert

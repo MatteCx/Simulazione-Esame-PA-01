@@ -13,3 +13,14 @@ class Airport:
         return f"{self.iata_code} - {self.airport} ({self.state})"
 
     # TODO: Aggiungere i metodi necessari per usare Airport come nodo di un grafo NetworkX
+
+    def __repr__(self):
+        return self.__str__()
+
+    def __hash__(self):
+        return hash(self.iata_code)
+
+    def __eq__(self, other:object):
+        if not isinstance(other, Airport):
+            return NotImplemented
+        return self.iata_code == other.iata_code
