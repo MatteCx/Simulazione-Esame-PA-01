@@ -4,25 +4,25 @@ from database.dao import DAO
 
 class Model:
     def __init__(self):
-        self._graph = nx.Graph()
-        self._airports_list = []
-        self.load_all_airports()
+        self._graph = nx.DiGraph()
+        self._airlines = DAO.get_all_airlines()
+        self._airports = DAO.get_all_airports()
 
-    def load_all_airports(self):
-        self._airports_list = DAO.get_all_airports()
+    def get_airlines(self):
+        return self._airlines
 
-    def build_graph(self, min_airlines: int, min_flights: int):
+    def build_graph(self, airline_id: int, min_distance: int):
         # TODO
         pass
 
-    def get_connected_airports(self, airport):
+    def get_top_hubs(self, n: int = 5):
         # TODO
         pass
 
-    def get_shortest_distance_path(self, start_airport, end_airport):
+    def get_reachable_analysis(self, start_airport):
         # TODO
         pass
 
-    def find_optimal_itinerary(self, start_airport, end_airport, max_legs: int, max_distance: float):
+    def find_optimal_tour(self, start_airport, num_legs: int, max_time: float):
         # TODO
         pass
